@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+data/*.csv
+runtime/
+mlruns/
+*.db
+.env
+.DS_Store
+.venv312/
+.env.*
+!.env.example

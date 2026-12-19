@@ -1,0 +1,138 @@
+{
+  "model_version": "20261218T204644Z-16320c9c",
+  "selected_model": "xgboost",
+  "threshold": 0.14999999999999997,
+  "selection_metric": "mean five-fold PR-AUC",
+  "threshold_objective": "validation F2",
+  "cv_average_precision": {
+    "logistic_regression": 0.666469015189534,
+    "random_forest": 0.6686007664040418,
+    "hist_gradient_boosting": 0.6394210880795046,
+    "xgboost": 0.6787899804095007
+  },
+  "validation": {
+    "roc_auc": 0.8397000697512207,
+    "average_precision": 0.6447817341911511,
+    "precision": 0.44063324538258575,
+    "recall": 0.893048128342246,
+    "f1": 0.5901060070671378,
+    "f2": 0.7409050576752441,
+    "accuracy": 0.6706884315117104,
+    "brier": 0.13715164363384247,
+    "confusion_matrix": [
+      [
+        611,
+        424
+      ],
+      [
+        40,
+        334
+      ]
+    ]
+  },
+  "test": {
+    "roc_auc": 0.846400062001085,
+    "average_precision": 0.6664525509068309,
+    "precision": 0.44878706199460916,
+    "recall": 0.8903743315508021,
+    "f1": 0.5967741935483871,
+    "f2": 0.7439678284182306,
+    "accuracy": 0.680624556422995,
+    "brier": 0.13494877517223358,
+    "confusion_matrix": [
+      [
+        626,
+        409
+      ],
+      [
+        41,
+        333
+      ]
+    ]
+  },
+  "test_default_threshold": {
+    "roc_auc": 0.846400062001085,
+    "average_precision": 0.6664525509068309,
+    "precision": 0.6606498194945848,
+    "recall": 0.4893048128342246,
+    "f1": 0.5622119815668203,
+    "f2": 0.5160744500846024,
+    "accuracy": 0.7977288857345636,
+    "brier": 0.13494877517223358,
+    "confusion_matrix": [
+      [
+        941,
+        94
+      ],
+      [
+        191,
+        183
+      ]
+    ]
+  },
+  "rows": {
+    "train": 4225,
+    "validation": 1409,
+    "test": 1409
+  },
+  "positive_rate": 0.2653698707936959,
+  "dataset_sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91",
+  "seed": 42,
+  "optimization": {
+    "status": "completed",
+    "trials": 12,
+    "best_parameters": {
+      "n_estimators": 147,
+      "max_depth": 2,
+      "learning_rate": 0.07249770948732696,
+      "subsample": 0.8320457481218804,
+      "colsample_bytree": 0.6927133821956726,
+      "reg_lambda": 0.978033701665941
+    }
+  },
+  "python": "3.12.16",
+  "sklearn": "1.8.0",
+  "cohort_recall": {
+    "gender": {
+      "Male": {
+        "n": 722,
+        "positive_n": 181,
+        "recall": 0.8950276243093923
+      },
+      "Female": {
+        "n": 687,
+        "positive_n": 193,
+        "recall": 0.8860103626943006
+      }
+    },
+    "SeniorCitizen": {
+      "0": {
+        "n": 1187,
+        "positive_n": 276,
+        "recall": 0.8586956521739131
+      },
+      "1": {
+        "n": 222,
+        "positive_n": 98,
+        "recall": 0.9795918367346939
+      }
+    },
+    "Contract": {
+      "Two year": {
+        "n": 336,
+        "positive_n": 9,
+        "recall": 0.0
+      },
+      "Month-to-month": {
+        "n": 773,
+        "positive_n": 329,
+        "recall": 0.9513677811550152
+      },
+      "One year": {
+        "n": 300,
+        "positive_n": 36,
+        "recall": 0.5555555555555556
+      }
+    }
+  }
+}

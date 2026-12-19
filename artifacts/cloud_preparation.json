@@ -1,0 +1,8 @@
+{
+  "local_tests_passed": 13,
+  "render_configuration": "prepared; not deployed",
+  "cloud_postgresql": "not connected",
+  "remote_mlflow": "not connected",
+  "cloud_docker_image": "not built in this environment",
+  "github_actions": "not run"
+}

@@ -1,0 +1,11 @@
+numpy==2.3.5
+pandas==2.2.3
+scikit-learn==1.8.0
+xgboost==3.4.1
+optuna==4.9.0
+mlflow==3.18.2
+fastapi==0.141.1
+uvicorn>=0.34,<1
+pydantic==2.13.4
+psycopg[binary]==3.3.10
+joblib>=1.4,<2

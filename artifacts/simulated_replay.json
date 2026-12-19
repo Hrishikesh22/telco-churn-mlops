@@ -1,0 +1,134 @@
+{
+  "traffic_type": "simulated replay of public IBM sample rows; may include training examples",
+  "requests": 100,
+  "client_p95_ms": 9.731859699951427,
+  "monitor": {
+    "window": "latest 1000 predictions for current model",
+    "sample_count": 100,
+    "labeled_count": 100,
+    "mean_probability": 0.30209569974802436,
+    "p95_latency_ms": 6.981037449952509,
+    "predicted_churn_rate": 0.57,
+    "drift": {
+      "status": "ok",
+      "sample_count": 100,
+      "features": [
+        {
+          "feature": "TotalCharges",
+          "psi": 0.2314,
+          "level": "moderate"
+        },
+        {
+          "feature": "PaymentMethod",
+          "psi": 0.0942,
+          "level": "low"
+        },
+        {
+          "feature": "MonthlyCharges",
+          "psi": 0.0868,
+          "level": "low"
+        },
+        {
+          "feature": "tenure",
+          "psi": 0.0708,
+          "level": "low"
+        },
+        {
+          "feature": "TechSupport",
+          "psi": 0.062,
+          "level": "low"
+        },
+        {
+          "feature": "gender",
+          "psi": 0.0607,
+          "level": "low"
+        },
+        {
+          "feature": "OnlineBackup",
+          "psi": 0.0565,
+          "level": "low"
+        },
+        {
+          "feature": "OnlineSecurity",
+          "psi": 0.0485,
+          "level": "low"
+        },
+        {
+          "feature": "MultipleLines",
+          "psi": 0.0344,
+          "level": "low"
+        },
+        {
+          "feature": "PhoneService",
+          "psi": 0.0342,
+          "level": "low"
+        },
+        {
+          "feature": "StreamingTV",
+          "psi": 0.0303,
+          "level": "low"
+        },
+        {
+          "feature": "InternetService",
+          "psi": 0.0292,
+          "level": "low"
+        },
+        {
+          "feature": "Contract",
+          "psi": 0.0264,
+          "level": "low"
+        },
+        {
+          "feature": "DeviceProtection",
+          "psi": 0.0258,
+          "level": "low"
+        },
+        {
+          "feature": "Partner",
+          "psi": 0.0248,
+          "level": "low"
+        },
+        {
+          "feature": "Dependents",
+          "psi": 0.0233,
+          "level": "low"
+        },
+        {
+          "feature": "PaperlessBilling",
+          "psi": 0.0221,
+          "level": "low"
+        },
+        {
+          "feature": "StreamingMovies",
+          "psi": 0.0218,
+          "level": "low"
+        },
+        {
+          "feature": "SeniorCitizen",
+          "psi": 0.0206,
+          "level": "low"
+        }
+      ]
+    },
+    "feedback_metrics": {
+      "roc_auc": 0.902758932609679,
+      "average_precision": 0.8090259876876901,
+      "precision": 0.543859649122807,
+      "recall": 0.9393939393939394,
+      "f1": 0.6888888888888889,
+      "f2": 0.8201058201058201,
+      "accuracy": 0.72,
+      "brier": 0.12126118340151835,
+      "confusion_matrix": [
+        [
+          41,
+          26
+        ],
+        [
+          2,
+          31
+        ]
+      ]
+    }
+  }
+}

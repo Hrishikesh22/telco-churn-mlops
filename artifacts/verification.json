@@ -1,0 +1,31 @@
+{
+  "local_python_tests": {
+    "passed": 11,
+    "failed": 0
+  },
+  "mlflow_registry": {
+    "registered_model": "telco-churn",
+    "version": 1,
+    "local_run_id": "79d0df0a64674ad49a2e17fde949b76c",
+    "note": "Verified in the build environment; recreate the registry on your machine."
+  },
+  "http_replay": {
+    "requests": 100,
+    "type": "simulated public sample replay"
+  },
+  "dashboard": {
+    "javascript_syntax_checked": true,
+    "html_served": true,
+    "visual_browser_inspection": false
+  },
+  "docker_compose": {
+    "executed": false,
+    "reason": "Docker unavailable in build environment"
+  },
+  "postgresql": {
+    "executed": false
+  },
+  "github_actions": {
+    "executed": false
+  }
+}

@@ -1,0 +1,22 @@
+name: Test ML service
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+      - run: docker build -f Dockerfile.render -t telco-churn-ci .
+      - run: |
+          docker run -d --name churn-smoke -p 127.0.0.1:8000:10000 telco-churn-ci
+          trap 'docker logs churn-smoke; docker rm -f churn-smoke' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8000/health && exit 0; sleep 2; done
+          exit 1

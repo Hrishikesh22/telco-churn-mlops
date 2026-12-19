@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: churn
+      POSTGRES_USER: churn
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-demo-password}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U churn -d churn"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+  api:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      DATABASE_URL: postgresql://churn:${POSTGRES_PASSWORD:-local-demo-password}@db:5432/churn
+      CHURN_API_KEY: ${CHURN_API_KEY:-}
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+  mlflow:
+    build: .
+    user: root
+    command: ["mlflow","server","--host","0.0.0.0","--port","5000","--backend-store-uri","sqlite:////tracking/mlflow.db","--serve-artifacts","--artifacts-destination","/tracking/artifacts","--allowed-hosts","localhost,127.0.0.1,mlflow"]
+    ports: ["127.0.0.1:5000:5000"]
+    volumes:
+      - tracking_data:/tracking
+volumes:
+  postgres_data:
+  tracking_data:
